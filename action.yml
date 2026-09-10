@@ -84,11 +84,11 @@ runs:
     with:
       go-version: ${{ inputs.go-version }}
   - name: Install pulumictl
-    uses: jaxxstorm/action-install-gh-release@v1.10.0
+    uses: jaxxstorm/action-install-gh-release@v3.0.0
     with:
       repo: pulumi/pulumictl
   - name: Install Pulumi CLI
-    uses: pulumi/actions@v4
+    uses: pulumi/actions@v7
   - name: Checkout repo
     uses: actions/checkout@v6
     with:
@@ -106,8 +106,8 @@ runs:
     run: go install github.com/pulumi/upgrade-provider@main
     shell: bash
   - name: Setup Gradle
-    # Taken from ci-mgmt: https://github.com/pulumi/ci-mgmt/blob/cbb506c8323134f33314a4877d8cd305b127d6da/provider-ci/internal/pkg/action-versions.yml#L34
-    uses: gradle/gradle-build-action@ac2d340dc04d9e1113182899e983b5400c17cda1 # v3.5.0
+    # Taken from ci-mgmt: https://github.com/pulumi/ci-mgmt/blob/8f2c29be225f56a447eec56ec3f0113dc172cf4a/provider-ci/internal/pkg/action-versions.yml#L37
+    uses: gradle/actions/setup-gradle@9c971963bec38e04b3d30dcc455b5382be2fdbfb # v6.3.0
     with:
       gradle-version: "7.6"
 
