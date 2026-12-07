@@ -80,23 +80,23 @@ runs:
   steps:
   - name: Install Go if version file not specified
     if: ${{ inputs.go-version-file == '' }}
-    uses: actions/setup-go@v3
+    uses: actions/setup-go@be3c94b385c4f180051c996d336f57a34c397495 # v3.6.1
     with:
       go-version: ${{ inputs.go-version }}
   - name: Install pulumictl
-    uses: jaxxstorm/action-install-gh-release@v1.10.0
+    uses: jaxxstorm/action-install-gh-release@c5ead9a448b4660cf1e7866ee22e4dc56538031a # v1.10.0
     with:
       repo: pulumi/pulumictl
   - name: Install Pulumi CLI
-    uses: pulumi/actions@v4
+    uses: pulumi/actions@a3f382e1242b69ab33854c253c3b580f1226348e # v4.5.1
   - name: Checkout repo
-    uses: actions/checkout@v6
+    uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
     with:
       token: ${{ env.GH_TOKEN }}
       ref: ${{ github.ref_name }}
   - name: Install Go using version file if specified
     if: ${{ inputs.go-version-file != '' }}
-    uses: actions/setup-go@v3
+    uses: actions/setup-go@be3c94b385c4f180051c996d336f57a34c397495 # v3.6.1
     with:
       go-version-file: ${{ inputs.go-version-file }}
   - name: Unshallow clone for tags
